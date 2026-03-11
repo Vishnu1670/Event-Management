@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management</title>
+</head>
+
+<body>
+
+<center>
+    <h1>Event Management</h1>
+</center>
+
+
+<!-- EVENT FORM -->
+
+<div id="event_box">
+    <form id="eventForm" method="POST" action="/event/add">
+
+        <h3>Add Event</h3>
+
+        <label>Title:</label>
+        <input type="text" name="title" placeholder="Enter Title" required>
+        <br><br>
+
+        <label>Start Time:</label>
+        <input type="datetime-local" name="start_time" required>
+        <br><br>
+
+        <label>End Time:</label>
+        <input type="datetime-local" name="end_time" required>
+        <br><br>
+
+        <label>Description:</label>
+        <input type="text" name="description" placeholder="Enter Description">
+        <br><br>
+
+        <button type="submit">Add Event</button>
+        <button onclick="window.location.href='/event'">View Events</button>
+
+    </form>
+
+</div> 
+</body>
+</html>
