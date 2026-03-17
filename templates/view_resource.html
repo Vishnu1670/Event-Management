@@ -1,0 +1,51 @@
+<h2>Resource Table</h2>
+
+<div>
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>S.no</th>
+    <th>Resource Id</th>
+    <th>Resource Name</th>
+    <th>Resource Type</th>
+    <th>Action</th>
+</tr>
+
+{% if resources %}
+    {% for resource in resources %}
+
+<tr id="resourceRow-{{ resource.resource_id }}">
+    <td>{{ loop.index }}</td>
+    <td>{{ resource.resource_id }}</td>
+    <td>{{ resource.resource_name }}</td>
+    <td>{{ resource.resource_type }}</td>
+    <td>
+        <button onclick="deleteResource('{{ resource.resource_id }}')">Delete</button>
+            <button onclick="editResource('{{ resource.resource_id }}')">Edit</button>
+    </td>
+</tr>
+
+    {% endfor %}
+
+{% else %}
+
+<tr>
+    <td colspan="5">No Resource Records Found</td>
+</tr>
+
+{% endif %}
+
+</table>
+</div>
+
+<script src="{{ url_for('static', filename='js/function.js') }}"></script>
+
+<br>
+
+<div class="home-btn-container">
+
+<button onclick="window.location.href='/home'">
+Go Back Home
+</button>
+
+</div>

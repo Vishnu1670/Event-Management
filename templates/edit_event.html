@@ -1,0 +1,41 @@
+<center>
+    <h2>Edit Event</h2>
+    <div>
+        <form id="editForm">
+
+            <input type="hidden" id="event_id" value="{{ event.event_id }}">
+
+            <label>Title</label>
+            <input type="text" id="title" value="{{ event.title }}">
+
+            <br><br>
+
+            <label>Start Time</label>
+            <input type="datetime-local" id="start_time"
+            value="{{ event.start_time.strftime('%Y-%m-%dT%H:%M') }}">
+
+            <br><br>
+
+            <label>End Time</label>
+            <input type="datetime-local" id="end_time"
+            value="{{ event.end_time.strftime('%Y-%m-%dT%H:%M') }}">
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea id="description">{{ event.description }}</textarea>
+
+            <br><br>
+
+            <button type="submit">Update Event</button>
+
+            <br><br>
+
+            <button type="button" onclick="window.location.href='/home/view_event'">
+            Back
+            </button>
+
+        </form>
+    </div>
+</center>
+<script src="{{ url_for('static', filename='js/edit.js') }}"></script>

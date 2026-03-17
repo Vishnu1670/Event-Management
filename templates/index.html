@@ -1,46 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Management</title>
+    <title>Event Form</title>
 </head>
-
 <body>
+<center><h1>Event Management</h1></center>
+<div class="event-container">
 
-<center>
-    <h1>Event Management</h1>
-</center>
+    <h2>Create Event</h2>
 
+<form id="eventForm">
 
-<!-- EVENT FORM -->
+    <label>Title</label>
+    <input type="text" name="title" required>
 
-<div id="event_box">
-    <form id="eventForm" method="POST" action="/event/add">
+    <br><br>
 
-        <h3>Add Event</h3>
+    <label>Start Time</label>
+    <input type="datetime-local" name="start_time" required>
 
-        <label>Title:</label>
-        <input type="text" name="title" placeholder="Enter Title" required>
+    <br><br>
+
+    <label>End Time</label>
+    <input type="datetime-local" name="end_time" required>
+
+    <br><br>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <br><br>
+
+    <button type="submit">Add Event</button><br><br>
+    <button type="button" onclick="window.location.href='/home/view_event'">View Event Table</button>
+
+</form>
+
+</div>
+<br><br>
+
+<div class="resource-container">
+    <h2>Create Resource</h2>
+
+    <form id="resourceForm">
+        <label for="resource_name">Resource Name</label>
+        <input type="text" id="resource_name" name="resource_name">
+
         <br><br>
 
-        <label>Start Time:</label>
-        <input type="datetime-local" name="start_time" required>
+        <label for="resource_type">Resource Type</label>
+        <select id="resource_type" name="resource_type">
+            <option value="">Select Type</option>
+            <option value="room">Room</option>
+            <option value="instructor">Instructor</option>
+            <option value="equipment">Equipment</option>
+        </select>
+
         <br><br>
 
-        <label>End Time:</label>
-        <input type="datetime-local" name="end_time" required>
-        <br><br>
-
-        <label>Description:</label>
-        <input type="text" name="description" placeholder="Enter Description">
-        <br><br>
-
-        <button type="submit">Add Event</button>
-        <button onclick="window.location.href='/event'">View Events</button>
-
+        <!-- Add button as a link -->
+        <button onclick="addResource()">Add Resource</button>
     </form>
 
-</div> 
+    <br>
+    <button onclick="window.location.href='/home/view_resource'">View Resource Table</button>
+</div>
+<div class="allocation-container">
+
+    <h2>Allocate Resource to Event</h2>
+
+    <form id="allocationForm">
+        <label>Event ID</label>
+        <input type="number" id="event_id" name="event_id">
+        <br><br>
+        <label>Resource ID</label>
+        <input type="number" id="resource_id" name="resource_id">
+        <br><br>
+        <button type="submit">Add Allocation</button>
+        <br><br>
+        
+        <button type="button" onclick="viewAllocation()">View Allocation Table</button>
+
+    </form>
+</div>
+<style>
+.allocation-container{
+    width: 300px;
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: white;
+}
+</style>
 </body>
 </html>
+<script src="{{ url_for('static', filename='js/function.js') }}"></script>
+<script src="{{ url_for('static', filename='js/allocation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/res.js') }}"></script>

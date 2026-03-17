@@ -1,0 +1,53 @@
+<h2>Event Table</h2>
+
+<div>
+<table border="1" cellpadding="8">
+<tr>
+    <th>S.no</th>
+    <th>Event ID</th>
+    <th>Title</th>
+    <th>Start Time</th>
+    <th>End Time</th>
+    <th>Description</th>
+    <th>Action</th>
+</tr>
+
+{% if events %}
+    {% for event in events %}
+    <tr>
+
+        <td>{{ loop.index }}</td>
+        <td>{{ event.event_id }}</td>
+        <td>{{ event.title }}</td>
+        <td>{{ event.start_time }}</td>
+        <td>{{ event.end_time }}</td>
+        <td>{{ event.description }}</td>
+
+        
+
+        <td>
+            <button value="{{ event.event_id }}" onclick="deleteEvent(this)">Delete</button>
+
+            <button onclick="editEvent('{{ event.event_id }}')">Edit</button>
+        </td>
+
+    </tr>
+    {% endfor %}
+
+{% else %}
+<tr>
+    <td colspan="7">No Event Records Found</td>
+</tr>
+{% endif %}
+
+</table>
+</div>
+<script src="{{ url_for('static', filename='js/function.js') }}"></script>
+
+<br>
+
+<div class="home-btn-container">
+<button onclick="window.location.href='/home'">
+Go Back Home
+</button>
+</div>
