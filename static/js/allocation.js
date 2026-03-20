@@ -1,20 +1,27 @@
-// Add Allocation
-document.getElementById("allocationForm").addEventListener("submit", function(e) {
+document.addEventListener("DOMContentLoaded", function () {
 
-    e.preventDefault();
+    // Add Allocation
+    document.getElementById("allocationForm").addEventListener("submit", function(e) {
 
-    let formData = new FormData(this);
+        e.preventDefault();
 
-    fetch("/home/add_allocation", {
-        method: "POST",
-        body: formData
-    })
-    .then(res => res.json())
-    .then(data => {
-        alert(data.message);  // ✅ shows message from Flask
-    })
-    .catch(() => {
-        alert("Error occurred");
+        let formData = new FormData(this);
+
+        fetch("/home/add_allocation", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+
+            // AUTO RELOAD AFTER SUCCESS
+            location.reload();
+        })
+        .catch(() => {
+            alert("Error occurred");
+        });
+
     });
 
 });
@@ -26,22 +33,26 @@ function viewAllocation(){
 
 
 //delete allocation
-function deleteAllocation(id){
+// delete allocation
+function deleteAllocation(id) {
 
-let confirmDelete = confirm("Delete this allocation?");
+    let confirmDelete = confirm("Delete this allocation?");
 
-if(!confirmDelete){
-return;
+    if (!confirmDelete) {
+        return;
+    }
+
+    fetch(`/home/delete_allocation/${id}`, {
+        method: "DELETE"
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Error deleting allocation");
+    });
+
 }
-
-fetch(`/home/delete_allocation/${id}`,{
-method:"POST"
-})
-.then(res=>res.json())
-.then(data=>{
-alert(data.message);
-location.reload();
-});
-
-}
-

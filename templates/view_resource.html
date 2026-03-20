@@ -1,4 +1,5 @@
 <h2>Resource Table</h2>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/body.css') }}">
 
 <div>
 <table border="1" cellpadding="8">
@@ -21,7 +22,7 @@
     <td>{{ resource.resource_type }}</td>
     <td>
         <button onclick="deleteResource('{{ resource.resource_id }}')">Delete</button>
-            <button onclick="editResource('{{ resource.resource_id }}')">Edit</button>
+        <button onclick="editResource('{{ resource.resource_id }}')">Edit</button>
     </td>
 </tr>
 
@@ -38,7 +39,7 @@
 </table>
 </div>
 
-<script src="{{ url_for('static', filename='js/function.js') }}"></script>
+<script src="{{ url_for('static', filename='js/resource.js') }}"></script>
 
 <br>
 

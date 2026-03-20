@@ -10,7 +10,7 @@ function addResource() {
         return;
     }
 
-    // create form data
+    // create form data 
     let formData = new FormData();
     formData.append("resource_name", resource_name);
     formData.append("resource_type", resource_type);
@@ -39,7 +39,7 @@ function deleteResource(resource_id) {
     }
 
     fetch(`/home/delete_resource/${resource_id}`, {
-        method: "POST"
+        method: "DELETE"
     })
     .then(res => {
         if (!res.ok) {

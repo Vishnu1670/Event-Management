@@ -2,44 +2,47 @@
 <html>
 <head>
     <title>Event Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/body.css') }}">
 </head>
 <body>
 <center><h1>Event Management</h1></center>
+
 <div class="event-container">
 
     <h2>Create Event</h2>
 
-<form id="eventForm">
+    <form id="eventForm" >
 
-    <label>Title</label>
-    <input type="text" name="title" required>
+        <label>Title</label>
+        <input type="text" name="title" >
 
-    <br><br>
+        <br><br>
 
-    <label>Start Time</label>
-    <input type="datetime-local" name="start_time" required>
+        <label>Start Time</label>
+        <input type="datetime-local" name="start_time" required>
 
-    <br><br>
+        <br><br>
 
-    <label>End Time</label>
-    <input type="datetime-local" name="end_time" required>
+        <label>End Time</label>
+        <input type="datetime-local" name="end_time" required>
 
-    <br><br>
+        <br><br>
 
-    <label>Description</label>
-    <textarea name="description"></textarea>
+        <label>Description</label>
+        <textarea name="description"></textarea>
 
-    <br><br>
+        <br><br>
 
-    <button type="submit">Add Event</button><br><br>
-    <button type="button" onclick="window.location.href='/home/view_event'">View Event Table</button>
+        <button type="submit">Add Event</button><br><br>
+        <button type="button" onclick="window.location.href='/home/view_event'">View Event Table</button>
 
-</form>
+    </form>
 
 </div>
 <br><br>
 
 <div class="resource-container">
+    
     <h2>Create Resource</h2>
 
     <form id="resourceForm">
@@ -59,7 +62,7 @@
         <br><br>
 
         <!-- Add button as a link -->
-        <button onclick="addResource()">Add Resource</button>
+        <button type="button" onclick="addResource()">Add Resource</button>
     </form>
 
     <br>
@@ -83,21 +86,9 @@
 
     </form>
 </div>
-<style>
-.allocation-container{
-    width: 300px;
-    position: absolute;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    padding: 10px;
-    border: 1px solid #ccc;
-    background-color: white;
-}
-</style>
+
 </body>
 </html>
 <script src="{{ url_for('static', filename='js/function.js') }}"></script>
 <script src="{{ url_for('static', filename='js/allocation.js') }}"></script>
-<script src="{{ url_for('static', filename='js/res.js') }}"></script>
+<script src="{{ url_for('static', filename='js/resource.js') }}"></script>

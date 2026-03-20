@@ -1,6 +1,10 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/body.css') }}">
 <center>
-    <h2>Edit Event</h2>
-    <div>
+
+    <div class="editcontainer">
+
+            <h2>Edit Event</h2>
+            <br>
         <form id="editForm">
 
             <input type="hidden" id="event_id" value="{{ event.event_id }}">
@@ -26,7 +30,6 @@
             <textarea id="description">{{ event.description }}</textarea>
 
             <br><br>
-
             <button type="submit">Update Event</button>
 
             <br><br>
@@ -38,4 +41,4 @@
         </form>
     </div>
 </center>
-<script src="{{ url_for('static', filename='js/edit.js') }}"></script>
+<script src="{{ url_for('static', filename='js/function.js') }}"></script>

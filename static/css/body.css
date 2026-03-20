@@ -1,0 +1,195 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+}
+
+/* Headings */
+h1, h2 {
+    text-align: center;
+    color: #f8fafc;
+}
+
+/* ===== CONTAINERS ===== */
+.event-container,
+.resource-container,
+.allocation-container {
+    width: 420px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== INPUTS ===== */
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-top: 5px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 95%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(6px);
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+/* Hover Effect (Premium Glow) */
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 5px 15px rgba(99,102,241,0.5);
+}
+
+/* Delete Button Special */
+button[onclick*="delete"] {
+    background: linear-gradient(135deg, #f37405, #dc2626);
+}
+
+button[onclick*="delete"]:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 5px 15px rgba(239,68,68,0.6);
+}
+
+/* ===== HOME BUTTON ===== */
+.home-btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+
+    .event-container,
+    .resource-container,
+    .allocation-container {
+        width: 90%;
+    }
+}
+option {
+    background-color: #0f172a;
+}
+
+/* ===== LEFT - EVENT ===== */
+.event-container {
+    position: absolute;
+    left: 50px;
+    top: 120px;
+}
+
+/* ===== CENTER - RESOURCE ===== */
+.resource-container {
+    position: absolute;
+    left: 38%;
+    top: 120px;
+}
+
+/* ===== RIGHT - ALLOCATION ===== */
+.allocation-container {
+    position: absolute;
+    right: 40px;
+    top: 120px;
+}
+
+/* ===== COMMON STYLE ===== */
+.event-container,
+.resource-container,
+.allocation-container {
+    width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+/* ===== HOVER EFFECT ===== */
+.event-container:hover,
+.resource-container:hover,
+.allocation-container:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+.editcontainer {
+    position: absolute;
+    left: 35%;
+    top: 120px;
+}
+.editcontainer {
+    width: 420px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.resourcecontainer {
+    position: absolute;
+    left: 35%;
+    top: 120px;
+}
+.resourcecontainer {
+    width: 420px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+}

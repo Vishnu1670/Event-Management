@@ -14,11 +14,10 @@ form.addEventListener("submit", function(e){
         body: formData
     })
     .then(res => res.json())
-    .then(data => {
+    .then(data => { //It is a callback function inside a Promise
 
         // show alert message
-        alert(data.message);
-
+        alert(data.message)
         // if success redirect to home
         if(data.message.includes("success")){
             window.location.href = "/home";
@@ -45,7 +44,7 @@ function deleteEvent(button){
     if(confirm("Delete this event?")){
 
         fetch("/home/delete_event/" + eventId,{
-            method:"POST"
+            method:"DELETE"
         })
         .then(res=>res.json())
         .then(data=>{
@@ -66,31 +65,54 @@ function editEvent(eventId){
 }
 
 //edit event
-document.getElementById("editForm").addEventListener("submit", function(e){
+document.addEventListener("DOMContentLoaded", function () {
 
-e.preventDefault();
+    let form = document.getElementById("editForm");
 
-let eventId = document.getElementById("event_id").value;
+    if (form) {
 
-let data = {
-title: document.getElementById("title").value,
-start_time: document.getElementById("start_time").value,
-end_time: document.getElementById("end_time").value,
-description: document.getElementById("description").value
-};
+        form.addEventListener("submit", function (e) {
 
-fetch("/home/update_event/" + eventId,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body: JSON.stringify(data)
-})
-.then(res=>res.json())
-.then(data=>{
-alert(data.message);
-window.location.href="/home/view_event";
-});
+            e.preventDefault(); // stop reload
+
+            // get values
+            let event_id = document.getElementById("event_id").value;
+            let title = document.getElementById("title").value;
+            let start_time = document.getElementById("start_time").value;
+            let end_time = document.getElementById("end_time").value;
+            let description = document.getElementById("description").value;
+
+            // send JSON data
+            fetch(`/home/update_event/${event_id}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },   
+                body: JSON.stringify({
+                    title: title,
+                    start_time: start_time,
+                    end_time: end_time,
+                    description: description
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                alert(data.message);
+
+                if (data.message.includes("success")) {
+                    window.location.href = "/home/view_event";
+                }
+
+            })
+            .catch((error) => {
+                console.log(error);
+                alert("Error updating event");
+            });
+
+        });
+
+    }
 
 });
 
